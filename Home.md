@@ -1,64 +1,63 @@
 # Introduction
 
-*Arduino based Distributed Networking Framework for Smart Homes and IoT*
+*Ардуино ориентированная Платформа Распределенной Сети для Умного Дома и Интернета Вещей*
 
-*Souliss* is an open-source project that collects code and people with common interest in the field of SmartHome and Internet of Things. It's designed to be light and scalable, runs across multiple nodes and communication media.
-You can use Souliss to build an entire home automation system based on Ethernet and RS485, create your own ZigBee-like wireless intelligent devices or simply to open your garage door from your Android smartphone.
+*Souliss* - это открытый проект, объединяющий программный код и людей, заинтересованных в направлении "Умный дом" и "Интернет вещей". Он разрабатывался как легкий и расширяемый, работающий на множестве узлов и в различных коммуникационных средах. Вы можете использовать Souliss для построения системы автоматизации всего дома основанной на протоколах Ethernet и RS485, построить свои ZigBee-подобные беспроводные умные устройства или просто для открывания гаражных ворот со своего смартфона.
 
-The wiki contains all the information needed to setup a Souliss network, it include details on supported architectures and implementations.
+Wiki содержит всю информацию необходимую для организации сети Souliss, включает информацию о поддерживаемых архитектурах и решениях
 
-## Brief about Souliss
+## Кратко о Souliss
 
-Souliss is build over three layers that builds a complete network of nodes with distributed logics and functionality, all nodes can exchange data in peer-to-peer and there is no need for a central node that coordinate logic and communications.
+Souliss построена на трех уровнях которые организуют полноценную сеть узлов с распределенной логикой и функциональностью, все узлы могут обмениваться информацией в режиме точка-точка и нет необходимости в центральном узле, для координации связи.
 
-If you already have a [compatible board](Supported Hardware Platform), you can start from any of the [Examples](Examples)
+Если у Вас есть  [поддерживаемое устройство](Supported Hardware Platform), Вы можете начать с любого [примера](Examples)
 
-Thanks to its scalable structure, the functionality of Souliss can be moved over different nodes or merged on a single one, the best solution can be oriented to the network size and requirements.
+Благодаря расширяемой структуре, функциональность Souliss может быть размещена на разных устройствах либо объединена в одном, лучшее решение выбирается исходя из размеров сети либо исходя из требований.
 
-## Network Architecture and User Interfaces
+## Сетевая Архитектура и Пользовательский Интерфейс
 
-You can define an architecture that mix different communication media like Ethernet, Wireless point-to-point and RS485 as per your needs having all the data reported to a [Gateway](Gateway) node that acts as collector of data for [user interface](User Interfaces) like [SoulissApp](SoulissApp) Android application or [openHAB](openHAB Binding).
+Вы можете выбрать архитектуру которая объединяет различные способы передачи данных, например, Ethernet, беспроводное соединение точка-точка и RS485, а так же по необходимости можно отправлять все данные в [Шлюз](Gateway) который будет выступать как накопитель данных для [пользовательского интерфейса](User Interfaces), например, [SoulissApp](SoulissApp) приложение под Android или [openHAB](openHAB Binding).
 
-You can start from a single Ethernet node as [Gateway](Gateway) adding other nodes time by time.
+Вы можете начать с единственного узла, Ethernet [Шлюза](Gateway), а затем со временем добавлять новые узлы к сети.
 
-### Logics and Interfaces
+### Логика и интерфейсы
 
-Every node runs a set of user defined [logic](Typicals) (aka Typicals), these offer a common way of interacting with the [user interface](User Interfaces), reducing the configuration effort and increasing the standardization between nodes. 
+Каждый узел выполняет набор операций определяемых пользователем (ориг. [logic](Typicals) так называемые типажи (ориг. Typicals), они определяют способ взаимодействия с [пользовательским интерфейсом](User Interfaces), уменьшая затраты на конфигурирование и повышая стандартизацию узлов.
 
-Data are not by default stored in the [Gateway](Gateway) that acts as pass-through, if required you can setup the [Interfaces](Interfaces), a collection of protocols for data transfer designed to integrate Souliss with other devices.
+По умолчанию информация не сохраняется в [Шлюзе](Gateway), он действует как простой передатчик, если возникнет необходимость, то настраивая [интерфейсы](Interfaces) обмена данными можно произвести интеграцию Souliss с другими системами.
 
-## Souliss Hardware
+## Оборудование Souliss
 
-There are several platforms available that can run Souliss, all are based on AVR microcontrollers and has different transceiver of I/O extension. Have a look to the [Supported Hardware Platform](Supported Hardware Platform).
+Есть несколько доступных платформ на которых может работать Souliss, все они выполнены на AVR микроконтроллерах имеют различные передатчики данных от исполнительных устройств. Взгляните на список [поддерживаемых аппаратных платформ](Supported Hardware Platform).
 
-## Getting Started with Souliss
+## Приступая к работе с Souliss
 
-If you are new to the Arduino world and its IDE, follow the [first upload](Your First Upload) and [getting started](Getting Started with Souliss) guide.
+Если вы новичок в мире Arduino и его IDE, изучите инструкции "[первая загрузка](Your First Upload)" и "[приступая к работе](Getting Started with Souliss)".
 
-The [examples](Examples) are the best starting point, start from an [Ethernet](https://github.com/souliss/souliss/tree/friariello/examples/ethernet) node. Consider that you always need to [configure](Framework Configuration) the framework in order to specify the hardware platform and the option to enable.
+[Примеры](Examples) являются лучшей отправной точкой, начните с создания [Ethernet](https://github.com/souliss/souliss/tree/friariello/examples/ethernet) узла. Необходимо всегда [конфигурировать](Framework Configuration) платформу в соответствии с Вашим оборудованием и функционалом доступным на нем.
 
-* [Supported Hardware Platform](Supported Hardware Platform)
-* [Load Souliss on your Nodes](Getting Started with Souliss)
-* [Step by step with screenshots](Your First Upload)
-* [Examples](Examples)
+* [Поддерживаемые Аппаратные Платформы](Supported Hardware Platform)
+* [Загрузка Souliss в ваши узлы](Getting Started with Souliss)
+* [Пошаговая инструкция со скриншотами](Your First Upload)
+* [Примеры](Examples)
 * [SoulissAPI](SoulissAPI)
-* [Data Structure](Data Structure)
-* [Community](Community)
+* [Структура данных](Data Structure)
+* [Сообщества](Community)
 
-## Getting Started with Souliss Android Application
+## Приступая к работе с приложением Souliss под Android
 
-The [Android application](SoulissApp) is your interface to the network.
+[Приложение под Android](SoulissApp) - это Ваш интерфейс доступа к сети Souliss.
 
 * [SoulissApp](SoulissApp)
 
-## Next step
+## Следующий шаг
 
-Once you are ready to learn more, the following topic will be of interest
+Как только Вы будете готовы узнать больше, следующие темы будут интересны
 
-### Advanced Configuration and Customization
-* [Data Structure for Interaction](Data Structure)
-* [Supported Network Architectures](Supported Network Architectures)
+### Продвинутая конфигурация и настройка
+* [Структура данных для взаимодействия](Data Structure)
+* [Поддерживаемые сетевые архитектуры](Supported Network Architectures)
 
-### Troubleshooting
-* [Data Sniffing](Data Sniffing)
-* [Troubleshoot SoulissApp](TroubleshootSoulissApp)
+### Решение проблем
+* [Сканирование данных](Data Sniffing)
+* [Решение проблем SoulissApp](TroubleshootSoulissApp)
