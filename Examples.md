@@ -1,17 +1,17 @@
-# Introduction #
+# Введение #
 
-The framework comes with a complete set of examples that cover most of the hardware and architectures solutions available with Souliss, those examples are intended as starting point for the users that want to build their own Souliss nodes.
+Платформа идет в комплекте с полным набором примеров, которые освещают большинство возможных аппаратных и архитектурных решений сети Souliss, эти примеры являются отправной точкой для пользователей которые хотят построить свои собственные узлы Souliss.
 
-## Before start
+## Прежде чем начать
 
-In any case the first step is the setup of the IDE, the goal is be sure to have a working environment, the suggestion is use the easiest examples provided with the IDE before proceed with Souliss. The [Getting started with Souliss](GettingStartedwithSouliss) is a helpful checklist for the first run.
+В любом случае первым шагом будет установкаIDE, задача получить работающую инфраструктуру, предлагается использовать простейшие примеры из IDE прежде чем приступить к Souliss. Инструкция [Приступая к работе](GettingStartedwithSouliss) - полезный чеклист для первого запуска.
 
-## How use the Souliss examples ##
+## Как пользоваться примерами Souliss ##
 
-Examples are ordered in ascendent order starting from easiest to get more complex solutions, the description at begin of the example describe the hardware that shall be used, you can use different hardware solution changing the [configuration](Framework Configuration).
+Примеры расположены в возрастающем порядке от самых простых к более сложным решениям, описание в начале каждого примера рассказывает какое оборудование должно использоваться, можно использовать другое оборудование внеся изменения в [конфигурацию](Framework Configuration).
 
-Generally details that are common between different examples are reported only in first examples (the easiest) and omitted in the others.
+В основном подробности общие для разных примеров описываются только в первых примерах (простейших) и далее уже не упоминаются.
 
-### Examples
+### Примеры
 
-Those are available in the Arduino IDE under _File -> Examples -> Souliss_ and cover most of the Souliss possibilities.
+Примеры находятся в Arduino IDE в _File -> Examples -> Souliss_ и освещают большинство возможностей Souliss.
