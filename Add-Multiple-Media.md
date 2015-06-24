@@ -1,28 +1,28 @@
-# Introduction
+# Введение
 
-A unique feature with Souliss is the automatic handling of multiple communication media, as example you can have a node with an Ethernet interface and want to use it also the USART to RS485 (or any other one) with it or enable a range extender for wireless node.
+Уникальной особенностью Souliss является автоматическая поддержка различных сред передачи данных, например у Вас есть модуль с интерфейсом Ethernet и Вы так же хтите использовать USART по RS485 (или еще что-нибудь) с этим модулем или получить расширение сети с беспроводным модулем.
 
-There are several ways to have a node with multiple interfaces, that depends on the features that you are looking for, an extensive detail is available in [Supported Network Architectures](Supported Network Architectures).
+Есть несколько способов получить модуль с несколькими интерфейсами, все зависит от функций которые Вы хотите получить, дополнительная информация доступна в разделе [Поддерживаемые Сетевые Инфраструктуры](Supported Network Architectures).
 
-## Multiple Communication Media
+## Множественная Среда Передачи данных (Multiple Communication Media)
 
-The _SetAddress_ shall be used many times as the number of interfaces that needs to be used.
+_SetAddress_ вызывается столько раз, сколько есть интерфейсов которые необходимо использовать.
 
 ```C
 void SetAddress(U16 addr, U16 subnetmask, U16 mysupernode);
 ```
 
-In this case you just need to define multiple address for this node and select the proper compiling options.
+В этом случае Вам нужно задать несколько адресов для узла и выбрать необходимые инструкции компиляции.
 
-An example with Ethernet and USART node will result in,
+Например, для узла с Ethernet и USART получим следующее,
 ```C
 SetAddress(0x0011, 0xFF00, 0x0000);  // Ethernet
 SetAddress(0xCE01, 0xFF00, 0x0000);  // USART
 ```
 
-Note that address are restricted as per following table, more details are available [Supported Network Architectures](Supported Network Architectures),
+Обратите внимание что адреса ограничены следующей таблицей, больше информации доступно в разделе [Поддерживаемые Сетевые Архитектуры](Supported Network Architectures),
 
-| Media | Range Start |  Range End |
+| Среда передачи | Начало диапазона |  Конец диапазона |
 |---|---|---|
 | M1 – UDP/IP  |  0x0000 | 0x00FF |
 | M1 – UDP/IP in User Mode | 0x0100 | 0x64FF |
@@ -31,52 +31,52 @@ Note that address are restricted as per following table, more details are availa
 | M4 – Not Used | 0xBC00 | 0xCCFF |
 | M5 – USART | 0xCE00 | 0xDFFF |
 
-### Route frames to extend the listening range
+### Маршрутизация пакетов для увеличения дальности покрытия
 
-For wireless based nodes you may need to extend the listening range, so that a node repeat a frame that has destination a node far to be reached directly by the sender. In this case is enough to define the nodes over different subnets, since is assumed that nodes in different subnets are not in the listening range.
+Для беспроводных узлов может потребоваться увеличение дальности покрытия, таким образом чтобы узел передавал пакет другому узлу получателю, который находится слишком далко, чтобы отправитель мог обратиться к нему напрямую. В этом случае достаточно задать узлам различные подсети, так как узлы в разных подсетях не могут видеть друг друга.
 
-As example, having nodes defined as:
+Например, имеем узлы заданные следующим образом:
 
-| Node | Address / Subnet / SuperNode | Description |
+| Узел | Адрес / подсеть / Суперузел (SuperNode) | Описание |
 | --- | --- | --- |
 | Node 1 | 0x6501 / 0xFF00 / 0x0000 | SuperNode in subnet 0x6501 |
 | Node 2 | 0x6601 / 0xFF00 / 0x0000 | SuperNode in subnet 0x6601 |
 | Node 3 | 0x6602 / 0xFF00 / 0x6601 | Out of Node 1 listening range |
 
-In this case Node 3 is out of listening range of Node 1, so it will route its frames through Node 2 that acts as a wireless range extender as its in between Node 1 and Node 3. The nodes 1 and 2 shall be configured as SuperNode.
+Таким образом узел 3 в недосягаемости для узла 1, соответственно он отправит свои пакеты через узел 2 который действует как беспроводной расширитель сети, так как он находится между уздами 1 и 3. Узлы 1 и 3 должны быть определены как суперузлы (SuperNode).
 
-In case of multiple nodes ensure that VNET_SUPERNODE option is active on the bridge node, adding ```#include "conf/SuperNode.h"``` at begin of your sketch, this will enable routing capability in that node.
+В случае с большим количеством узлов убедитес, что определен параметр VNET_SUPERNODE на узле маршрутизаторе, добавьте ```#include "conf/SuperNode.h"``` в начало вашего скетча, это включит возможность маршрутизации на узле.
 
-An example is available [here](example Radio range extender).
+Пример можно рассмотреть [здесь](example Radio range extender).
 
-## Multi-hop routing configuration
+## Конфигурация с множеством прыжков (Multi-hop)
 
-The previous cases address cases where data shall move over no more than one bridging node, in that case the framework is able to transfer data without additional instruction, is enough that VNET_SUPERNODE option is active on the bridge node, adding ```#include "conf/SuperNode.h"``` at begin of your sketch, this will enable routing capability in that node.
+В предыдущем случае когда пакет маршрутизируется не более чем через один узел, платформа способна справиться с маршрутизацией без дополнительных инструкций, достаточно определить параметр VNET_SUPERNODE добавив ```#include "conf/SuperNode.h"``` в начало скетча, эта инструкция активирует возможность маршрутизации на узле.
 
-In some cases you may have more than one hop between nodes and this require an additional configuration. Basically the node itself doesn't know the communication path, so this shall be specified manually using
+В некоторых случаях может потребоваться более одного прыхка (hop) между узлами, и тогда потребуется дополнительная конфигурация. Проще говоря узел сам по себе не знает маршрут назначения пакета, таким образом маршруты должны быть заданы вручную используя
 
 ```C
 U8 RoutingTable(U16 dest_path, U16 src_path, U8 index)
 ```
-where the _src_path_ is the subnet to be reached and _dest_path_ is the node to route the frame.
+где _src_path_ это подсеть назначения и _dest_path_ это узел который отмаршрутизирует пакет.
 
-Lets consider to have three nodes as before, but the gateway is not the Ethernet only node
-* A bridge node, with Ethernet and USART/RS485 (Ethernet vNet address 0x0012, USART vNet address 0xCE01)
-* A node with USART/RS485 only (USART vNet address 0xCE02)
-* A gateway node with Ethernet only (Ethernet vNet address 0x0011)
+Представим себе, что у нас как и прежде 3 узла, но теперь не только Ethernet узел является шлюзом
+* Узел шлюз с Ethernet и USART/RS485 (Ethernet vNet address 0x0012, USART vNet address 0xCE01)
+* Узел только с USART/RS485 (USART vNet address 0xCE02)
+* Узел шлюз только с Ethernet (Ethernet vNet address 0x0011)
 
-The gateway node cannot compute directly which is the path to communicate with the USART node. Using the RoutingTable you can specify which node shall be used by the gateway to bridge data to the RS485 network.
+Узел маршрутизатора не может самостоятельно вычислить какой путь использовать, чтобы достичь узел с USART. Используя таблицу маршрутизации (RoutingTable) Вы можете определить какой узел использовать для доступа в RS485 сеть.
 
-As example, bridging the 0xCE00 network through node 0x0012 is 
+Например, доступ к сети 0xCE00 через узел 0x0012 
 ```C
 RoutingTable(0x0012, 0xCE00, 0);
 ```
 
-Applying this rule to the gateway will force it to send data to 0xCE00 network through 0x0012.
+Применение этого правила на шлюзе, вынудит его отправлять пакеты в сеть 0xCE00 через узел 0x0012.
 
-### Automatic path detection
+### Автоматическое определение пути
 
-Using the ```RoutingTable``` specify the network structure to nodes and gives the required information to reach nodes within the network, as option nodes can declare them-self and this allow the SuperNodes to create automatically the entries in the routing table.
+Использование ```RoutingTable``` определяет структуру сети для узла и дает необходимую информацию для доступа к другим улам сети, дополнительно узлы могут объявлять себя сами, что позволяет суперузлам (SuperNodes)автоматически заполнять таблицу маршрутизации.
 
-Use the ```START_PeerJoin();``` in the *FAST* phases of *loop()* will let the node broadcast a *join* frame till it will receive a subscription from the [Gateway](Gateway), the same broadcast frame is used by all SuperNode to understand where the node is located in the network and the path to reach it.
-In order to refresh periodically the routing table of SuperNodes the use of ```SLOW_PeerJoin();``` in the *SLOW* phases of *loop()* is required.
+Использование ```START_PeerJoin();``` в фазе *FAST* цикла *loop()* позволит узлу посылать широковещательный запрос *join* до тех пор пока не будет получен подтверждающий пакет от [шлюза](Gateway), такой же широковещательный запрос используется всеми суперузлами (SuperNode) для понимания расположения узлов в сети и путей к ним.
+Для периодического обновления таблицы маршрутизации для суперузлов (SuperNodes) необходимо использовать ```SLOW_PeerJoin();``` в фазе *SLOW* цикла *loop()*.
