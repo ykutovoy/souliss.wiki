@@ -1,38 +1,39 @@
-# Introduction
+# Введение
 
-Souliss is an open-source project based on contribution from people that has interest in the smarthome and networked devices. There are several ways to contribute in the project, some are listed below:
+Souliss - это открытый проект основанный на вкладах людей интересующихся направлением "умный дом" и сетевыми устройствами. Есть несколько способов поучаствовать в проекте, некоторые перечислены ниже:
 
-  * Use Souliss in your home or in your product and provide feedback
-  * Report issue and bugs while using Souliss
-  * Community support, helping people at their first try
-  * Contribute in the Wiki
-  * Write code and support with bugfixes
+  * Использовать Souliss в своем доме и оставлять отзывы о работе
+  * Сообщать о проблемах и ошибках выявленных в процессе использования Souliss
+  * Поддерживать сообщества, помогая людям в их первых попытках
+  * Дополнять Wiki
+  * Писать код и помогать с решением проблем
 
-You can share your feedback using the [Community mailing lists](Community) or report issues directly [Issues](Issues).
+Вы можете оставить отзыв используя [Список рассылки сообщества](Community) или напрямую регистрируя [запросы](Issues).
 
-If you want to contribute to Souliss writing code, you should use the below procedure. Is always suggested to join the [Community mailing list](Community) and introduce your self and your ideas.
+Если Вы хотите поучаствовать в написании кода для Souliss, нужно следовать процедуре ниже. Всегда рекомендуется присоединиться к [списку рассылки Сообщества](Community) представиться и озвучить свои идеи.
 
-## Contribute with your code or share your bugfix
+## Делитесь своим кодом или решениями проблем
 
-Souliss use [Git](http://en.wikipedia.org/wiki/Git_%28software%29) a distributed version control system. What this means is that, even though this page hosts a central repository, there can be many forked repositories with changes of their own, and then some of those can be merged back into the main repository. 
+Souliss использует [Git](http://en.wikipedia.org/wiki/Git_%28software%29) распределенную систему контроля версий. Это означает что эта страница находясь в центральном репозитории, возможно существование клонов репозиториев которые имеют свои изменения, и затем части этих измененных репозиториев могут быть объединены с центральным. 
 
 Git as distributed VCS allows multiple people working at same time, without have to sync continuously their work, but just doing it once at end of their activity. *Every one can fork the code and start its own repository, that later will be merged in the upstream code.*
+Git - это распределенная VCS, позволяющая множеству людей работать одновременно, без необходимости постоянно синхронизировать их работу, а только однократно в конце работы. *Каждый может сделать копию кода и создать свой репозиторий, который может позднее объединиться с основным кодом.*
 
-If you haven't used Git before, the best is have a read through the web to understand how it works, the basic workflow is in three steps:
-* Register an account on Github
-* Fork the repository of your interest
-* Apply and commit your changes
-* Request a pull from Github, so that your code will be merged back in the main repository
+Если Вы ранее не работали с Git, то лучше всего почитать в сети информацию для понимания как он работает, простейший техпроцесс содержит всего три шага:
+* Регистрация аккаунта на Github 
+* Копирование интересующего репозитория
+* Вносить и применять изменения
+* Запрость pull Request в Github, чтобы объединить ваш код с основным репозиторием
 
-### Install Git
+### Установка Git
 
-You can install Git from their official website, consider that it has a command line interface and you need to install separately a GUI, TortoiseGit is the one used in Souliss but you can use any other at your option.
+ Вы можете установить Git с официального сайта, который использует командную строку, пользовательский графический интерфейс ставиться отдельно, сообщество Souliss использует TortoiseGit, но Вы можете использовать любой на свое усмотрение.
 
-### Create your fork
+### Создание своей копии
 
-Fork a repository on Github is straightforward, there is a button on the top left of the Souliss page. Once forked, a clone of the code is available in your repositories and you can use Git to get the code on your machine.
+Копирование репозитория на Github очень просто, в верхней часть страницы Souliss есть для этого кнопка. Как только вы создали клон в Ваших репозиториях появится копия кода, и используя Git можно скопировать этот код на свой компьютер.
 
-### Create your own Branch
+### Создание своей ветви
 
 To maintain several working activities in parallel _Branch_ are used, every people can one one or more branch based on their activity.
 
@@ -40,10 +41,10 @@ Using TortoiseGit you have the _Create Branch_ option, give a name and select fr
 
 If you are there, right-click on any file or folder and in the Git menu you will found the name of your own branch.
 
-### Ready to code
+### Готовы программировать
 
-At this point you are free to create and modify your code, test it and ask people in the [Community](Community) to have a try and give feedbacks. 
+На этом этапе вы свободно можете создавать или изменять Ваш код, тестируйте его и просите людей из [Сообщества](Community) опробовать его и оставить отзыв. 
 
-### Get your code merged
+### Объединить Ваш код с основным
 
-Once you are ready, request a pull so that you code will be merged back into the main repository. At this time you can be asked for minor modification before your code get included in the main repository.
+Как только Вы будете готовы, оформите pull запрос для объединения Вашего кода с основным. На этом этапе Вас могут попросить внести изменения в код, чтобы его можно было объединить с основным.
