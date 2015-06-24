@@ -1,19 +1,19 @@
-# Introduction
+# Введение
 
-Souliss use a virtualization network layer to make communication between nodes easy and peer-to-peer, however in order to simplify the network connectivity all data shall be collected into a gateway that will make them available on SoulissApp or others user interfaces.
+Souliss использует уровень виртуализации сети для реализации простой связи типа точка-точка между узлами, однако дл я упрощения доступа к сети все данные необходимо собирать на шлюзе, который сделает их доступными для SoulissApp либо других пользовательских интерфейсов.
 
-This architecture makes easier the routing out of your LAN, using either a VPN or a simple Port Forwarding, if you want increase the reliability you can even have more than one gateway node to switch in case of failure.
+Такая архитектура упрощает проброс за пределы Вашей сети используя VPN или просто Port Forwarding, если вы хотите повысить отказоустойчивость, вы можете иметь более одного шлюза и переключаться между ними вслучае отказа.
 
-## Define a gateway node
+## Определение шлюза
 
-A gateway node has no special function, just your are instructing it to gather data from other nodes in the network. Add the following code to a [Gateway](Gateway) node to let it collect data from all the *peer_address* defined.
+Шлюз не выполняет специфических функций, Вы просто указываете ему собирать данные других узлов сети. Добавьте следующий код в [шлюз](Gateway), чтобы он начал собирать данные со всех дочерних узлов определенных в *peer_address*.
 
 ```C
 SetAsGateway(myaddress);
 SetAsPeerNode(peer_address, index);
 ```
 
-The code above declare the list of nodes (including it self) that are in your network, add this code in your setup() as shown below
+Код выше объявляет список узлов(включая сам шлюз) которые в сети, добавьте этот код в раздел setup() как указано далее
 
 ```C
 SetAsGateway(myaddress);
@@ -23,15 +23,15 @@ SetAsPeerNode(node2_address, 2);
 SetAsPeerNode(node10_address, 10);	
 ```
 
-The maximum number of remote nodes from your gateway is by default 45, it can be increased if needed but before proceed ask support in the [Community](Community).
+Масимально число узло в Вашей сети поумолчанию 45, по необходимости можно увеличить, но прежде чем увеличивать проконсультируйтесь в [сообществе](Community).
 
-Once defined the list of nodes in your network, the next step is to get data from them. There are two type of data that needs to be retrieved:
-* *Typical Codes* Are the identification codes of the logics that are running into a node,
-* *Status Data* Are the live date relevant to that logics.
+Как только определили узлы Вашей сети, следующий шаг получение данных с них. Существует два типа данных которые нужно получить:
+* *Typical Codes* (Коды типажей) идентификационные коды логических блоков которые работаю на узлах,
+* *Status Data* (Данные состояния) Реальные данные соответствующие логическим блокам.
 
-The ```FAST_GatewayComms();``` is used to process the communication for the gateway, this includes also the retrieve of *Typical Codes* and *Status Data*, this is defined as a general macro and doesn't need to be included into a *phase*.
+```FAST_GatewayComms();``` используется для связи в шлюзе, включает в себя запрос *Typical Codes* и *Status Data*, определено как основной макрос и не требует включения в фазы *phase*.
 
-Your sketch will looks like
+Ваш скетч будет выглядеть так:
 
 ```C
 void loop()
@@ -52,12 +52,12 @@ void loop()
 } 
 ```
 
-## Define a Peer Node
+## Определение дочернего узла
 
-The Peer node share the same code used for the gateway with the only differences listed below
+Дочерний узел использует тот же код, что и шлюз, разница лишь в следующем:
 
-* The ```#include "conf/Gateway.h" is no longer required and shall be removed from the Peer sketch
-* The communication is processed using ```FAST_PeerComms()``` instead of  ```FAST_GatewayComms()```
-* The Peer nodes shall not be listed in the Peer itself, so ```SetAsGateway(...)``` and ```SetAsPeerNode(...)``` are not required
+* ```#include "conf/Gateway.h" не требуется и должен быть удален из скетча дочернего узла
+* Связь осуществляется вызовом ```FAST_PeerComms()``` вместо  ```FAST_GatewayComms()```
+* В дочернем узле перечисление других узлов не используется, таким образом ```SetAsGateway(...)``` и ```SetAsPeerNode(...)``` не требуются
 
-In the [examples](Examples) there are several sketches for Gateway and Peer nodes that can be used as reference.
+В [примерах](Examples) есть несколько скетчей для шлюза и дочерних узлов которые могут использоваться как пример.
