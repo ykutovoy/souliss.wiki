@@ -1,29 +1,29 @@
-# Introduction
+# Введение
 
-Analog values are always represented as floating points, in order to save RAM half-precision floating point (2 bytes) is used to store and send the value over the network. 
+Аналоговые значения всегда представлены числом с плавающей запятой, для сохранения памяти в обмене данных по сети  используется число с плавающей запятой половинной точности (2 байта). 
 
-The GCC math libs doesn't support half-precision floating point, so all math operation need single-precision (4 bytes) floating point.
+Библиотеки GCC math не поддерживают число с плавающей запятой половинной точности, таким образом все операции проводятся с 4-х байтным числом.
 
-## Read a value from an analog pin
+## Получение данных с аналогового порта
 
-Read a value from an analog pin and store it directly into the node can be done through _AnalogIn_ method, this read the analog input, convert and store it directly. The _scaling_ and _bias_ allow to convert the value as
+Чтение аналогового порта и сохранение полученных данных на узле может быть выполнено с помощью метода _AnalogIn_, метод считывает данные, конвертирует и сохраняет. Методы _scaling_ и _bias_ позволяют конвертировать значение следующим образом
 ```storedvalue = (readvalue * scaling) + bias```.
 
 ```C
 void AnalogIn(U8 pin, U8 slot, float scaling, float bias)
 ```
 
-Once you have stored this value, you need to process it using a relevant analog [Typicals](Typicals), like T51.
+Как только Вы сохранили значение, необходимо обработать его в соответствующим аналоговым [Типажем](Typicals), например, T51.
 
-## Import a single precision floating point
+## Импорт числа с плавающей запятой полной точности
 
-If you need to perform maths, read the analog value using _analogRead()_ from Processing/Arduino and then import the value using
+Если необходимо проводить вычисления, считайте аналоговое значение используя _analogRead()_ из Processing/Arduino и затем импортируйте значение используя
 
 ```C
 void ImportAnalog(U8 slot, float* analogvalue)
 ```
 
-This applies also in case of data acquired via external libraries, like DHT and DA1820 sensors.
+Этот метод применим если значения получены из внешних библиотек, таких как сенсоры DHT и DA1820.
 
 ```C
 ...
@@ -37,19 +37,19 @@ void ImportAnalog(TEMPERATURE, &read_temperature);
 ...
 
 ```
-## Send a analog value between nodes
+## Пересылка аналоговых значений между узлами
 
-Analog values shall be transferred as half-precision floating point, use _RemoteInputs()_ to send the two output bytes directly into a T5n [Typicals](Typicals) of a destination node.
+Аналоговые значения должны передаваться в виде чисел с плавающей запятой половинной точности, используйте _RemoteInputs()_ для отправки двух байт напрямую в T5n [Типаж](Typicals) узла назначения.
 
-Use 
+Используйте 
 
 ```C
 RemoteInputs(U16 addr, U8 firstslot, U8 *commands, U8 numberof)
 ```
 
-### An example
+### Пример
 
-The following line of code send the analog value every time that is executed,
+Следующая строчка кода отправляет аналоговое значение каждый раз когда она выполняется,
 
 ```C
 RemoteInputs(dst_addr, dst_slot, mOutput[src_slot], 2);
