@@ -35,21 +35,21 @@ Arduino IDE поставляется с поддержкой некоторых 
 
 Если Вы впервые пользуетесь Arduino, самое лучшее будет начать с простого примера, чтобы убедиться что Ваша IDE готова к работе. Из меню File -> Examples -> Basics загрузите в плату скетч Blink.
 
-From the Arduino website (http://www.arduino.cc/) you can get the starting guide for the Blink example. Once you will compile and run Blink properly, you can move to next step.
+С сайта Arduino (http://www.arduino.cc/) можно взять начальные инструкции для примера Blink. Как только Вы откомпилируете и загрузите пример правильно, можете переходить к следующему шагу.
 
-## Step 4 : Get the latest Souliss framework code
+## Шаг 4 : Скачать последнюю версию кода  *платформы* Souliss для Arduino
 
-The *framework* source code is available from the [Library Manager](http://www.arduino.cc/en/guide/libraries), follow the guide on the Arduino website, just search **souliss** in the Library Manager and install the latest available release.
+Код платформы доступен в [менеджере библиотек](http://www.arduino.cc/en/guide/libraries), следуйте инструкциям сайта Arduino, просто введите в поиск **souliss** в менеджере библиотек и затем установите последний доступный релиз.
 
-You can also install manually the library, from the [download](Downloads) page use the *zip* file and import into the Arduino IDE, this allow you to use latest commit that hasn't yet been released on the Library Manager.
+Также платформу можно установить вручную, со страницы [загрузок](Downloads) скачать *zip* файл и импортировать его в Arduino IDE, этот метод позволяет получить последние изменения которые ещё не попали в релиз.
 
-Once installed you have can see under **File -> Example-> Souliss** a list of examples, each one has a small description on the top. Have care, the examples include yet the configuration of a specific board and transceiver type. You can easily use the same example over different board or transceiver, changing the configuration files.
+Как только установите то сразу можно увидеть в **File -> Example-> Souliss** примеры, в каждом примере есть краткое описание в начале скетча. Будте внимательны примеры имеют конфигурацию конкретного оборудования, но Вы все равно можете использовать эти примеры на разном оборудовании, изменяя конфигурационные файлы.
 
-## Step 5 : Get the latest Souliss Android application ##
+## Шаг 5 : Скачать последнее приложение под Android Soliss
 
-The SoulissApp interface is the entry point of your Souliss network, you can download the binaries from [Google Play Store](https://play.google.com/store/apps/details?id=it.angelic.soulissclient) and install directly on your device.
+SoulissApp - это точка доступа к Вашей сети Souliss, Вы можете установить приложение с [Google маркета](https://play.google.com/store/apps/details?id=it.angelic.soulissclient).
 
-If your device hasn't the Play Store, you can [download](Downloads) the binaries for manual installation (need the Enable Unknown Sources enabled).
+Если у Вас нет маркета, можно скачать со страницы [загрузки](Downloads) пакет для установки врочную ( нужно будет разрешить установку из неизвестных мест).
 
 ## Step 6: Configure Souliss features ##
 
