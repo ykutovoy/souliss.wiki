@@ -53,14 +53,14 @@ SoulissApp - это точка доступа к Вашей сети Souliss, В
 
 ## Шаг 6: Настроить платформу Souliss ##
 
-Из-за того что Souliss работает на множестве устройств и интерфейсов связи, она требует [конфигурации](Configuration). К the configuration you specify the board, transceiver and functionality that want on your node.
+Из-за того что Souliss работает на множестве устройств и интерфейсов связи, она требует [конфигурации](Configuration). В конфигурации Вы указываете оборудование тип приемопередатчика и функционал Вашего узла.
 
-If you are starting with a simple Arduino Ethernet (or compatible) you just have to specify an IP address and define your Souliss [Gateway](Gateway) node.
+Если Вы начнете с простого устройства Arduino Ethernet (либо подобного) Вам всего лишь нужно указать IP адрес и задать узел который будет [шлюзом](Gateway) Souliss .
 
-## Step 7 : Compile and load Souliss, then have fun ##
+## Шаг 7 : Скомпилировать и загрузить Souliss, наслаждаться результатом ##
 
-You are now ready, compile and load your code and you will be ready to play with Souliss and SoulissApp.
+Теперь все готово, скомпилируйте и загрузите Ваш код и все готово для того чтобы изучать Souliss и SoulissApp.
 
-If you feel that some more explanation is required, have a look at [Your First Upload](Your First Upload) to have a step-by-step description for a simple case with one Ethernet board.
+Если Вы почувствуете что требуется больше информации, взгляните на инструкцию [Первая загрузка](Your First Upload) чтобы получить пошаговое руководство для простых решений с единственным узлом Ethernet.
 
-You can ask for support using the [community](Community) mailing list.
+Можно просить о помощи [сообщество](Community).
