@@ -51,9 +51,9 @@ SoulissApp - это точка доступа к Вашей сети Souliss, В
 
 Если у Вас нет маркета, можно скачать со страницы [загрузки](Downloads) пакет для установки врочную ( нужно будет разрешить установку из неизвестных мест).
 
-## Step 6: Configure Souliss features ##
+## Шаг 6: Настроить платформу Souliss ##
 
-Just because Souliss runs on multiple architectures and transceiver, it requires a [configuration](Configuration). In the configuration you specify the board, transceiver and functionality that want on your node.
+Из-за того что Souliss работает на множестве устройств и интерфейсов связи, она требует [конфигурации](Configuration). К the configuration you specify the board, transceiver and functionality that want on your node.
 
 If you are starting with a simple Arduino Ethernet (or compatible) you just have to specify an IP address and define your Souliss [Gateway](Gateway) node.
 
