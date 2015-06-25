@@ -1,39 +1,39 @@
-# Getting Started with Souliss #
+# Приступая к работе с Souliss #
 
-Souliss is an interconnection framework composed of two main parts: 
+Souliss - это коммуникационная инфраструктура разделенная на две основные части: 
 
-* The **framework** : Is the code that runs on your nodes, is distributed as source code and need to be compiled and loaded on your nodes. A node is an interacting object, based on an Arduino compatible electronics module.
-* The **user interface** : Is the way you can interact with your nodes, [SoulissApp](SoulissApp) is the starting point and lets you control your nodes from any Android based device. There are others user interfaces, but keeps things simple now.
+* Непосредственно **платформа** : - это код выполняющийся на ваших узлах, распространяется как исходные коды требует компиляции и загрузки в Ваши узлы. Узлы это интерактивные устройства, построенных на поддерживаемых в Arduino электронных устройствах.
+* **Пользовательский интерфейс** : Это способ взаимодействия Вас и Ваших узлов, [SoulissApp](SoulissApp) отправная точка которая позволит Вам управлять Вашими узлами с любого Android устройства. Есть и другие интерфейсы, но на данном этапе начнем с простого.
 
-The following checklist will help you getting started with Souliss, is generally a task that require less than an hour if you are used with Arduino enviroments.
+Следующий чеклист поможет Вам начать работу с Souliss, ели Вы пользовались Arduino, Вам потребуется меньше часа.
 
-## Getting Started Checklist :
+## Чеклист Приступая к работе :
 
-* Verify if your node is supported
-* Get the latest supported Arduino IDE
-* Get the latest Souliss *framework* code for Arduino
-* Get the latest [SoulissApp](SoulissApp) Android application
-* Verify the Blink example
-* Configure the Souliss
-* Compile and load Souliss, then have fan
+* Убедиться что Ваш узел поддерживается
+* Установить последнюю поддерживаемую Arduino IDE
+* Скачать последнюю версию кода  *платформы* Souliss для Arduino
+* Скачать последнюю версию приложения под андроид [SoulissApp](SoulissApp)
+* Проверить работоспособность примера Blink
+* Настроить платформу Souliss
+* Скомпилировать и загрузить Souliss, наслаждаться результатом
 
-## Step 1 : Verify if your node is supported
+## Шаг 1 : Убедиться что Ваш узел поддерживается
 
-The Souliss *framework* is designed to run on multiple architectures and communication interfaces, so you should first verify which are the [supported hardware platforms](Supported Hardware Platform). If your hardware is listed, then you can move further.
+*Платформа* Souliss разработана, чтобы работать на разных устройствах и коммуникационных интерфейсах, так что Вам нужно определить входит ли Ваш в [Список поддерживаемого оборудования](Supported Hardware Platform). Если Ваше устройство есть в списке, то можно продолжать.
 
-There are two main option, get a board that contains all the required hardware (like the ProDINO boards by KMP Electronics) or assemble by your self a node with one or multiple communication interfaces and I/O based on your needs.
+Есть два варианта, раздобыть устройство со всеми необходимыми компонентами (например, ProDINO от KMP Electronics) либо собрать свое с одним или более коммуникационными интерфейсами в соответствии с Вашими нуждами.
 
-## Step 2 : Get the latest supported Arduino IDE
+## Шаг 2 : Установить последнюю поддерживаемую Arduino IDE
 
-The [Arduino IDE](http://www.arduino.cc/downloads) is a tool to write, compile and load the Souliss *framework* on your nodes. You should download [Arduino IDE 1.6.4 for Windows ZIP file for non admin install](http://arduino.cc/download_handler.php?f=/arduino-1.6.4-windows.zip) as Souliss has been tested on that release.
+[Arduino IDE](http://www.arduino.cc/downloads) - это инструмент для написания, компилирования и загрузки в Ваше устройство *платформы* Souliss. Необходимо скачать [Arduino IDE 1.6.4 for Windows ZIP file for non admin install](http://arduino.cc/download_handler.php?f=/arduino-1.6.4-windows.zip) так как Souliss был проверен на данной версии.
 
-Consider that the Arduino IDE is shipped by default with support for some ATmega microcontrollers and others based on the official Arduino products, however some boards may require you to install additional cores to support specific microcontrollers (like Moteino boards and ESP8266 ones).
+Arduino IDE поставляется с поддержкой некоторых микроконтроллеров семейства ATmega и других основанных на официальных продуктах Arduino, однако некоторые устройства могут потребовать от Вас установку дополнительных ядер для поддержки специфических микроконтроллеров (например, Moteino и ESP8266).
 
-Please refer to the [supported microcontrollers](Supported Hardware) section for details on required cores for the microcontroller used in Souliss.
+Пожалуйста обратитесь к разделу [поддерживаемые микроконтроллеры](Supported Hardware) для получения дополнительной информации о необходимых ядрах для микроконтроллеров используемых в Souliss.
 
-## Step 3 : Verify the Blink example ##
+## Шаг 3 : Проверить работоспособность примера Blink ##
 
-If is the first time that you use your Arduino board, the best is start with a simple example, to be sure that your IDE is ready for compiling. From the menu File -> Examples -> Basics you load the Blink sketch.
+Если Вы впервые пользуетесь Arduino, самое лучшее будет начать с простого примера, чтобы убедиться что Ваша IDE готова к работе. Из меню File -> Examples -> Basics загрузите в плату скетч Blink.
 
 From the Arduino website (http://www.arduino.cc/) you can get the starting guide for the Blink example. Once you will compile and run Blink properly, you can move to next step.
 
