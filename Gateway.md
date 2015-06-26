@@ -1,55 +1,55 @@
-# Introduction #
+# Введение #
 
-Into a distributed network as the Souliss one it can be useful to collect data into a single point, this is in contrast with the distributed architecture but gives freedom for some application.
+В распределенной сети такой как Souliss бывает полезно собирать информацию в одной точке, это идет в разрез с понятием распределенной сети но добавляет свободы некоторым приложениям.
 
-Generally the Gateway is used only for the user interfaces that in this way get all data without a prior knowledge of the network itself, the result is a network that is distributed for the execution of logics and data collection rather is centralized into the data presentation to an user interface.
+В основном Шлюз используется только для взаимодействия с пользователем который в таком случае получает все данные без необходимости знать архитектуру сети, в результате получается сеть с распределенной логикой и централизованным сбором данных для предоставления их пользователю.
 
-## Configure a Gateway ##
+## Настройка шлюза ##
 
-The Gateway functionality can be enabled using the followinig configuration files, all contained in ```conf/``` folder
+Функциональность шлюза включается использую следующие конфигурационные файлы, все находятся в каталоге ```conf/```
 
-| Filename | Description |
+| Имя файла | Описание |
 | --- | --- |
-| Gateway.h | Enable Gateway |
-| Gateway_wPersistence.h | Enable Gateway and full data persistence |
-| Gateway_wLastin.h | Enable Gateway and partial data persistence |
+| Gateway.h | Включить шлюз |
+| Gateway_wPersistence.h | Включить шлюз с полным хранением данных |
+| Gateway_wLastin.h | Включить шлюз с частичным хранением данных |
 
-As example, to enable a standard Gateway is enough the following configuration file on top of your sketch
+Например, для включения стандартного шлюза достаточно в начале скетча добавить
 
 ```C
 #include "conf/Gateway.h"
 ```
 
-A Gateway selected node is able to collect data from other nodes via MaCaco on an event basis, data aren't store and just goes though the Gateway to the user interfaces (like [SoulissApp](SoulissApp)) that have subscribed it.
-To store locally data from other nodes and serve them through the interfaces use Persistence and LastIn mode, otherwise only data owned by the node are available.
+Узел выбранный в качестве шлюза может собирать данные с других узлов по ориентированному на события протоколу MaCaco, информация не хранится а просто передается через шлюз в пользовательский интерфейс (например [SoulissApp](SoulissApp)) прописанный в нем.
+Для сохранения информации из узлов необходимо использовать режим с полным или частичным хранением, в противном случае будет доступна только информация узла.
 
-# Persistence Mode #
+# Режим хранения #
 
-The Persistance Mode is a functionality available for Gateway nodes that makes them able to store data coming from all the network, those data can later be served using polling protocol as per active Interfaces.
+Режим хранения это свойство шлюза хранить данные других узлов, которые можно получить позже используя протокол запросов из активного пользовательского интерфейса.
 
-If the Persistence Mode is active, the static use of RAM will increase drastically according to the number of NODES and SLOT configured in your network. 
+Если режим хранения включен, статическое использование памяти резко увеличивается с ростом количества узлов и слотов в сети. 
 
-As rule the increase of RAM can be calculated as (refer to [MaCacoCfg.h](https://github.com/souliss/souliss/blob/friariello/conf/frame/MaCacoCfg.h)
+Как правило рост памяти можно рассчитать как указано в [MaCacoCfg.h](https://github.com/souliss/souliss/blob/friariello/conf/frame/MaCacoCfg.h)
 ```C
 _increasedRAM_ = 2 * MaCaco_SLOT * MaCaco_NODES
 ```
 
-(Nodes, Slot) | Increase in RAM
+(Узлы, Слоты) | Рост памяти
 --- | ---
 30, 35 | 1500 bytes
 45, 24 | 2160 bytes
 70, 4 | 560 bytes
 8, 10 | 160 bytes
 
-As default, the number of nodes and slot is set as (45, 24) and the increase of RAM is of 2160 bytes. In order to run the Persistence mode with this number of nodes and slot is required a microcontroller with more than 4 Kbytes of RAM.
+Поумолчанию количество узлов и слотов установлено в (45, 24) и расход памяти составляет 2160 bytes. Чтобы шлюз с режимом хранения мог нормально работать на узле должен быть микроконтроллер с объемом памяти более 4 Kbytes.
 
-If you are using a microcontroller with less RAM, you can either reduce the number of nodes and slot to fit the needed RAM into the limits. 
+Если у Вашего микроконтроллера меньше памяти, можно уменьшить количество узлов и слотов в сети чтобы не превысить объем доступной памяти. 
 
-## Retrieve data in Persistence Mode ##
+## Получение данных в режиме хранения ##
 
-Once data are collected in the gateway those can be used by [Interfaces](Interfaces) or any other custom code running on the gateway.
+Как только данные попали в шлюз они могут быть использованы [интерфейсом](Interfaces) либо любым другим кодом работающем на шлюзе.
 
-Using _pTypical(node, slot)_ and _pOutput(node, slot)_ considering that _node_ number _0_ is the Gateway itself, and all the other nodes are in the same order has seen in [SoulissApp](SoulissApp) or defined in the Gateway using *SetAsPeerNode()*.  
+Используя _pTypical(node, slot)_ и _pOutput(node, slot)_ считается что _узел_ номер _0_ это сам шлюз, а все остальные узлы идут далее в том порядке в котором их видно в [SoulissApp](SoulissApp) или они определены в шлюзе командой *SetAsPeerNode()*.  
 
 ```C
 #define	pTYP                    MaCaco_P_TYP_s
@@ -58,20 +58,20 @@ Using _pTypical(node, slot)_ and _pOutput(node, slot)_ considering that _node_ n
 #define	pOutput(node,slot)      memory_map[pOUT+slot+(node*MaCaco_NODES*MaCaco_SLOT)]
 ```
 
-# LastIn Mode #
+# Режим последнего изменения (LastIn) #
 
-The LastIn Mode is a functionality available on Gateway nodes that store the last incoming data and offer it for further processing via Interfaces. It suits the needs of event-based (rather than polling) interfaces. 
+Режим последнего изменения (LastIn) шлюза доступен на узле который хранит только последние поступившие данные и готовит их для последующей передачи через интерфейсы. Этот режим больше подходит для ориентированных на события интерфейсов (нежели запрашивающих). 
 
-Using the LastIn Mode there is a lower RAM usage if compared to Persistance one
+По сравнению с полным хранением режим LastIn более экономичен к памяти
 
-As rule the increase of RAM can be calculated as
+Расход памяти можно рассчитать следующим образом
 ```C
 _increasedRAM_ = 2 * MaCaco_NODES + 2 * MaCaco_SLOT * MaCaco_L_BUFSIZE
 ```
 
-As per default configuration the number of data frames stored (MaCaco_L_BUFSIZE) is set at value 3.
+Поумолчанию количество хранимых фреймов (MaCaco_L_BUFSIZE) установлено в значение 3.
 
-(Nodes, Slot) | Increase in RAM
+(Узлы, Слоты) | Расход памяти
 --- | ---
 30, 35 | 330 bytes
 45, 24 | 234 bytes
