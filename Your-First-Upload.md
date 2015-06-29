@@ -1,12 +1,12 @@
-# Introduction #
+# Введение#
 
-If you are not used with Arduino and its enviroments, here there is a step by step guide with relevant screenshots. Is based on Windows, but is similar for people that use Arduino IDE under Linux.
+Если Вы никогда не работали с Ардуино, вот пошаговая инструкция с соответствующими скриншотами. Руководство показано на примере Windows, но для Linux использование Arduino IDE такоеже.
 
-## Prerequisites ##
+## Необходимый минимум ##
 
-You should be able at least to compile and have the [Blink](http://www.arduino.cc/en/Tutorial/Blink) example running on your board, if not start from the [Getting started guide](http://www.arduino.cc/en/Guide/HomePage) from Arduino.
+Для начала у Вас должен заработать пример [Blink](http://www.arduino.cc/en/Tutorial/Blink), если не работает перечитайте инструкцию [Приступая к работе](http://www.arduino.cc/en/Guide/HomePage) с Arduino.
 
-## Lets start ##
+## Начнем ##
 
 At time of this guide the Arduino IDE supported in Souliss is the 1.6.3, the latest Souliss release is the v7.0.3 and latest SoulissApp is the 1.5.1, use the latest [available](Download) at your time.
 
