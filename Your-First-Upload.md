@@ -8,9 +8,9 @@
 
 ## Начнем ##
 
-At time of this guide the Arduino IDE supported in Souliss is the 1.6.3, the latest Souliss release is the v7.0.3 and latest SoulissApp is the 1.5.1, use the latest [available](Download) at your time.
+На момент написания статьи версия Arduino IDE поддерживаемая в Souliss была 1.6.3, последний релиз Souliss был v7.0.3 и последним приложением  SoulissApp была версия 1.5.1, используйте самое последнее из доступного в [загрузках](Download).
 
-In this guide it will be shown how to load the [e01_HelloWorld](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld/e01_HelloWorld.ino) sketch on an Arduino Ethernet or any other compatible board/shield based on Wiznet W5100, if you have an Ethernet Shield based on Microchip ENC28J60 the reference example is [e01_HelloWorld_uIP](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld_uIP/e01_HelloWorld_uIP.ino)
+В этой инструкции будет показано как загрузить [e01_HelloWorld](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld/e01_HelloWorld.ino) скетч в Arduino Ethernet или любую поддерживаемую плату с модулем Wiznet W5100, если у вас модуль Microchip ENC28J60 используйте скетч [e01_HelloWorld_uIP](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld_uIP/e01_HelloWorld_uIP.ino)
 
 ### Get the latest Souliss framework code ###
 
