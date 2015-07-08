@@ -12,35 +12,36 @@
 
 В этой инструкции будет показано как загрузить [e01_HelloWorld](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld/e01_HelloWorld.ino) скетч в Arduino Ethernet или любую поддерживаемую плату с модулем Wiznet W5100, если у вас модуль Microchip ENC28J60 используйте скетч [e01_HelloWorld_uIP](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld_uIP/e01_HelloWorld_uIP.ino)
 
-### Get the latest Souliss framework code ###
+### Получить последний релиз Souliss ###
 
-From your IDE, using the [Library Manager](http://www.arduino.cc/en/guide/libraries) you can download the latest public available release
+Из вашей  IDE, используя [Менеджер библиотек](http://www.arduino.cc/en/guide/libraries) Вы можете скачать последний доступный публичный релиз
 
 ![](https://github.com/souliss/wiki-images/blob/master/yourfirstupload/01_LibraryManager.png?raw=true)
 
-Type *souliss* in the search bar, and click on Install
+Наберите *souliss* в строке поиска, и нажмите Install
 
 ![](https://github.com/souliss/wiki-images/blob/master/yourfirstupload/02_DownloadSouliss.png?raw=true)
 
-You can also install manually the library, from the [download](https://github.com/plinioseniore/souliss-plinio/wiki/Download) page use the zip file and import into the Arduino IDE.
+Вы можете все установить вручную, со страницы [загрузок](https://github.com/plinioseniore/souliss-plinio/wiki/Download) скачать zip и импортировать его в Arduino IDE.
 
-### For Arduino Ethernet or Shield based on Wiznet W5100 (official Arduino Ethernet Shield)
+### Для Arduino с модулем Ethernet на основе Wiznet W5100 (официальный Arduino Ethernet модуль)
 
-Now you should see the *souliss* library into the Example menu, select the first example in the *ethernet* submenu
+Теперь Вы должны видеть библиотеку *souliss* в мену Примеры, выберите первый пример в подменю *ethernet*
 
 ![](https://github.com/souliss/wiki-images/blob/master/yourfirstupload/03_Example01.png?raw=true)
 
-In the description of the example are listed the hardware devices for which that example is configured
+В описании примера перечислено оборудование под которое сконфигурирован пример
 
 ![](https://github.com/souliss/wiki-images/blob/master/yourfirstupload/04_Runthiscodeon.png?raw=true)
 
-The example [e01_HelloWorld](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld/e01_HelloWorld.ino) get the IP address in DHCP from your router, so you don't need to setup any network configuration in your sketch. This isn't always true, but is the easiest way to start.
+Пример [e01_HelloWorld](https://github.com/souliss/souliss/blob/friariello/examples/ethernet/e01_HelloWorld/e01_HelloWorld.ino) получает  IP адрес по DHCP от вашего роутера, так что Вам не потребуется настраивать сет в скетче. Технически это не всегда  правда, но это самый легкий способ начать.
 
-### For Arduino Ethernet or Shield based on Microchip ENC28J60
+### Для Arduino с Ethernet модулем Microchip ENC28J60
 
-The Microchip ENC28J60 Ethernet controller doesn't offer an embed IP stack, so you should use the uIP stack included in vNet. Due to RAM size constrain, in this case the IP address is static and assigned in the sketch and no DHCP support is offered.
+Microchip ENC28J60 Ethernet контроллер не имеет встроенного  IP стека, так что Вам придется использовать uIP стек включенный в vNet. Из-за ограничений памяти используется статическая IP адресация описанная в скетче и отсутствует поддержка DHCP.
 
-So just change the below lines in your sketch to match a valid IP address in your network
+Просто измените в Вашем скетче строки приведенные ниже, чтобы получить правильный IP адрес Вашей сети 
+
 ```C
 // Define the network configuration according to your router settings
 uint8_t ip_address[4]  = {192, 168, 1, 77};
@@ -52,21 +53,21 @@ uint8_t ip_gateway[4]  = {192, 168, 1, 1};
 #define myvNet_supern   Gateway_address
 ```
 
-Ensure that the last byte in *ip_address* match the *Gateway_address* and then compile and load the sketch.
+Убедитесь что последний байт в *ip_address* соответствует *Gateway_address* затем скомпилируйте и загрузите скетч.
 
-### Open SoulissApp and connect to your device
+### Запустить SoulissApp и подключиться к своему устройству
 
-Connecting you smartphone on the same LAN/WLAN network where your Arduino Ethernet is connected, it will be enough to open SoulissApp to see the IP address of your nodes displayed.  
+Подключите свой смартфон к той же сети LAN/WLAN к которой подключено ваше Arduino устройство, теперь достаточно запустить SoulissApp чтобы увидеть IP адрес Ваших узлов.  
 
 ![](https://github.com/souliss/wiki-images/blob/master/yourfirstupload/05_SoulissApp.png?raw=true)
 
-Now SoulissApp will guide you through the first setup process, it will collect from the [Gateway](Gateway) the list of [Typicals](Typicals) (Typicals are the functionality available with the node) and so without any further configuration [SoulissApp](SoulissApp) can control your node.
+SoulissApp проинструктирует Вас как настроить в первый раз приложение, само соберет со [Шлюза](Gateway) список [Типажей/Typicals](Typicals) (типажи/Typicals - это функциональность доступная на узлах) и без дальнейших конфигураций позволит управлять узлами через [SoulissApp](SoulissApp).
 
-## What's Next
+## Что дальше
 
-If what you got looks promising, consider that this is just a few of the potential of Souliss. There are several steps that you can move forward:
+Если, то что вы получили выглядит обещающим, то представьте себе что это всего лишь частичка потенциала системы Souliss. Вот некоторые шаги которые можно предпринять далее:
 
-* Build a network with multiple nodes
-* Include in your network nodes connected in wireless (point-to-point) and wired (RS485)
-* Create logic that runs on nodes in a distributed fashion, without be based on a central node
-* Use openHAB as automation server to connect your nodes to Internet
+* Построить сеть из нескольких узлов
+* Подключите в Вашу сеть узлы по беспроводной связи (Точка-Точка) или по (RS485)
+* Постройте логику работающую на узлах распределенно, без центрального узла
+* Воспользуйтесь openHAB в качестве сервера автоматизации и подключите Ваши узлы к Интернет
