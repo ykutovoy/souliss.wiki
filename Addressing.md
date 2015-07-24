@@ -1,8 +1,8 @@
-# Introduction
+# Введение
 
-Communication between Souliss nodes is based on vNet a transport protocol that allow the handling of multiple communication interface and the routing and bridging between them, so each node has one or more addresses according to the below table
+Взаимодействие между узлами Souliss основано на транспортном протоколе vNet который позволяет поддерживать разные коммуникационные интерфейсы, а также маршрутизацию и соединения типа мост между узлами, таким образом каждый узел может иметь один или более адресов всоответствии с таблицей ниже
 
-| Media | Range Start |  Range End |
+| Среда передачи | Начало диапазона |  Конец диапазона |
 |---|---|---|
 | M1 – UDP/IP  |  0x0000 | 0x00FF |
 | M1 – UDP/IP in User Mode | 0x0100 | 0x64FF |
@@ -11,21 +11,21 @@ Communication between Souliss nodes is based on vNet a transport protocol that a
 | M4 – Not Used | 0xBC00 | 0xCCFF |
 | M5 – USART | 0xCE00 | 0xDFFF |
 
-| Address | Description |
+| Адрес | Описание |
 | --- | --- |
 | 0xFF01 - 0xFCFF | Multicast address |
 | 0xFDFF | Broadcast (that cannot be re-broadcasted) |
 | 0xFEFF | Broadcast (that has been re-broadcasted) |
 | 0xFFFF | Broadcast (that can be re-broadcasted) |
 
-The vNet frames itself can be included in other transport protocol used for the communication, this happen when IP is used, and in that case a match between the vNet and relevant IP address is required.
+Кадры vNet могут быть инкапсулированы в другие транспортные протоколы используемые для связи, как это происходит при использовании IP, и в этом случае необходимо соответствие между vNet и IP адресом.
 
-Assign an address require the use of
-```SetAddress(address,subnet, supernode); ``` more details [here.](Supported Network Architecture)
+Назначение адреса требует использовать конструкцию
+```SetAddress(address,subnet, supernode); ``` более подробно [здесь.](Supported Network Architecture)
 
-## Use of Ethernet nodes with static IP address
+## Использование Ethernet узлов со статическим IP адресом
 
-Nodes that communicate over Ethernet needs an address on Media 1, that shall match the assigned IP address in the last byte. An example to assign both IP address and vNet one for Media 1 follows
+Узлам взаимодействующим по Ethernet нужен адрес из Media 1, который должен совпадать с последним байтом назначенного IP адреса. Пример присвоения обоих адресов и IP и vNet ниже
 
 ```C 
 // Define the network configuration according to your router settings
@@ -47,11 +47,11 @@ void setup()
 }
 ```
 
-The *myvNet_address* match the last (is the third, because array start from zero) byte of the IP address, this gives to every node a simple way to get an IP address starting from the vNet one. For this reason the first three bytes are called *BASE_IP_ADDRESS* and the last byte is the vNet address.
+Адрес *myvNet_address* соответствует последнему (третьему, так как нумерация массива начинается с нуля) байту IP адреса, это позволяет каждому узлу легко получить IP адрес, начиная с адреса vNet. По этой причине первые три байта называются *BASE_IP_ADDRESS* и последний vNet адрес.
 
-## Use of Ethernet nodes dynamic static IP address
+## Использование Ethernet узлами динамической IP адресации
 
-Some transceiver allow the use of DHCP to get dynamically an IP address, refer to the [hardware](Supported Hardware Platform) documentation to identify devices that support this feature. If supported, you do not longer need to specify an IP address, but
+Некоторые узлы могут использовать DHCP для получения динамического IP адреса, в соответствии с документацией на [оборудование](Supported Hardware Platform) определите устройства которые поддерживают эту функцию. Если Ваше поддерживает, Вам более не потребуется указывать IP адрес, а всего лишь
 
 ```C 
 void setup()
@@ -63,12 +63,12 @@ void setup()
 }
 ```
 
-As general note, [SoulissApp](SoulissApp) is able to detect automatically the [Gateway](Gateway) and so you don't need to insert manually the IP address, is enough to start SoulissApp without an IP address and this will trigger the automatic detection.
-In some Android phones this may not work, so you are required to identify your node using an external application, like Fing that shows all the nodes on the network and then set manually the IP address in SoulissApp.
+Как сказано в описании, [SoulissApp](SoulissApp) способно автоматически обнаружить [шлюз](Gateway) и соответственно Вам не требуется вносить IP адрес вручную, достаточно просто запустить SoulissApp без указания IP адреса и это автоматически задействует функцию автоматического поиска.
+На некоторых устройствах Android это может не сработать, и Вам придется определить адрес узла используя дополни тельное приложение, например, Fing которое покажет все устройства в сети, и задать вручную адрес IP в SoulissApp.
 
-### Remove dependency between vNet and IP address
+### Избавиться от зависимости между vNet и IP адресом
 
-In your network at least the [Gateway](Gateway) node shall use an address on Media 1, this because the [user interfaces](User Interfaces) communicate through that communication media on vNet. If there are more Ethernet / IP nodes they can either use a Media 1 or Media 3 address, where the difference is that Media 3 doesn't need a bind between the vNet and IP address.
+В в Вашей сети как минимум [шлюз](Gateway) должен использовать адрес из Media 1, так как [пользовательские интерфейсы](User Interfaces) работаю со средой передачи данных vNet. If there are more Ethernet / IP nodes they can either use a Media 1 or Media 3 address, where the difference is that Media 3 doesn't need a bind between the vNet and IP address.
 
 Communication on Media 3 is through IP broadcast, nodes identify packets relevant for them using the vNet address included in the frame. This is generally useful if your nodes get an address through DHCP and so you cannot predict it while assign the vNet one.
 
