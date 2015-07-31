@@ -166,8 +166,8 @@ Souliss_SetAddress(0x6502, 0xFF00, 0x6501);
 
 Souliss не использует стандартную библиотеку Arduino Ethernet по некоторым причинам, но для совместимости оставлена возможность использовать методы из библиотеки Arduino Ethernet в Souliss скетчах. Это работает только с сетевым модулем Ethernet на основе Wiznet W5100/W5200/W5500, но не поддерживается для Ethernet или WiFi на основе uIP (Microchip ENC28J60 и MRF24WB0MA) и других IP устройствах которые не используют Wiznet контроллер.
 
-Включение режима совместимости требует включить ```#include "conf/Webhook.h"``` as [configuration](Framework Configuration) parameter, once done is expected that all library based on Arduino Ethernet Library can work directly without or with minor modification. 
+Включение режима совместимости требует включить ```#include "conf/Webhook.h"``` как [конфигурационный](Framework Configuration) параметр, как только это сднлано считается что все библиотеки основанные на Arduino Ethernet могут работать без изменений, либо с незначительными изменениями. 
 
-The only difference compared with a standard sketch that use Arduino Ethernet library is in the setup of the IP address, this continue to follow what described in the previous paragraphs of this wiki page.
+Единственное отличие от стандартной библиотеки это назначение IP адреса, это необходимо выполнять в соответствии с инструкциями выше.
 
-Have care, the Arduino Ethernet library support software based DHCP and DNS for AVR, those require large amount of RAM and FLASH. 
+Имейте ввиду, библиотека Arduino Ethernet  поддерживает программную реализацию DHCP и DNS для AVR, что требует большое количество RAM и FLASH. 
