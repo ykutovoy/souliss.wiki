@@ -68,13 +68,13 @@ void setup()
 
 ### Избавиться от зависимости между vNet и IP адресом
 
-В в Вашей сети как минимум [шлюз](Gateway) должен использовать адрес из Media 1, так как [пользовательские интерфейсы](User Interfaces) работаю со средой передачи данных vNet. If there are more Ethernet / IP nodes they can either use a Media 1 or Media 3 address, where the difference is that Media 3 doesn't need a bind between the vNet and IP address.
+В в Вашей сети как минимум [шлюз](Gateway) должен использовать адрес из Media 1, так как [пользовательские интерфейсы](User Interfaces) работаю со средой передачи данных vNet. Если имеются другие Ethernet / IP узлы, они могуд использовать как Media 1 так и Media 3, разница лиш в том что в Media 3 нет необходимости в соответствии между vNet и IP адресом.
 
-Communication on Media 3 is through IP broadcast, nodes identify packets relevant for them using the vNet address included in the frame. This is generally useful if your nodes get an address through DHCP and so you cannot predict it while assign the vNet one.
+Взаимодействие в Media 3 осуществляется посредством широковещательных IP пакетов, узлы определяют относящиеся к ним пакеты по адресу vNet включенному во фрейм. Это особенно полезно когда узлы получают IP адрес от DHCP, и таким образом Вы не можете указать соответствие при назначении адреса vNet.
 
-In order to enable the use of Media 3, include ```#include "conf/IPBroadcast.h"``` as last of the available configuration options and then set a vNet address using ```SetAddress```.
+Чтобы задействовать использование Media 3, нужно включить в скетч ```#include "conf/IPBroadcast.h"``` как последнюю доступную конфигурационную опцию и затем указать vNet адрес используя ```SetAddress```.
 
-### Dynamic Addressing
+### Динамическая адресация
 
 As feature the automatic addressing is available, in this case the [Gateway](Gateway) node acts as addressing server, providing a subnet and an address to nodes. Values are then stored in the EEPROM and reused each time.
 This features works for all media and can be mixed in network that has also nodes with static vNet address assigned.
