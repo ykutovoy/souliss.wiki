@@ -76,19 +76,19 @@ void setup()
 
 ### Динамическая адресация
 
-As feature the automatic addressing is available, in this case the [Gateway](Gateway) node acts as addressing server, providing a subnet and an address to nodes. Values are then stored in the EEPROM and reused each time.
-This features works for all media and can be mixed in network that has also nodes with static vNet address assigned.
+Функция автоматической адресации доступна как опция, в этом случае [Шлюз](Gateway) выступает в качестве сервера адресации, предоставляя узлам подсети и адреса. Значения которых потом сохраняются в EEPROM и используются каждый раз по необходимости.
+Эта функция работает во всех media и может смешиваться с сетями в которых есть узлы со статическими адресами vNet.
 
-To enable the dynamic addressing use ```#include "conf/DynamicAddressing.h"``` configuration option and ```#include "EEPROM.h"```, then on the [Gateway](Gateway) node use ```SetAddressingServer();``` and assign an IP address if required. On the peer node that need to get an address:
+Чтобы задействовать функцию динамической адресации используйте конфигурационную опцию ```#include "conf/DynamicAddressing.h"``` и ```#include "EEPROM.h"```, затем на узле  [Шлюзе](Gateway) используйте ```SetAddressingServer();``` и назначте IP адрес если нужно. На дочернем узле для получения адреса:
 
 ```C
 SetDynamicAddressing();
 GetAddress();
 ```
 
-Is mandatory to run the [erase](https://github.com/souliss/souliss/tree/friariello/examples/zeroconf/erase_ZeroConf) sketch before load your one, this ensure that the EEPROM is free from old data.
+Обязательно запускать скрипт [очистки](https://github.com/souliss/souliss/tree/friariello/examples/zeroconf/erase_ZeroConf) прежде чем загружать свой, это позволит убедиться что EEPROM свободна от старых данных.
 
-As result the Gateway will looks like
+В результате Шлюз будет выглядиь следующим образом
 ```C
 // Configure the framework
 ...
@@ -115,7 +115,7 @@ void setup()
 
 ```
 
-On the Peer will looks like
+И дочерний узел будет выглядеть так
 
 ```C
 #include "conf/DynamicAddressing.h"         // Use dynamic address
@@ -140,9 +140,9 @@ void setup()
 } 
 ```
 
-### An example of nodes with multiple address
+### Пример узлов с несколькими адресами
 
-The example below is referred to a node with both an Ethernet and a wireless RF interface,
+Пример далее относится к узлу с двумя интерфейсами и Ethernet и беспроводным RF,
 
 ```C
 // Define the network configuration according to your router settings
@@ -157,16 +157,16 @@ SetAsGateway(77);  // Use the last byte of the IP address if using a static IP a
 Souliss_SetAddress(0x6501, 0xFF00, 0x0000);
 ```
 
-A peer node that refer to the node defined before just need to have the wireless RF interface configured,
+Дочерний узел общающийся с узлом определенным выше нуждается только в беспроводном RF интерфейсе,
 
 ```C
 Souliss_SetAddress(0x6502, 0xFF00, 0x6501);
 ```
-## Arduino Ethernet Library compatibility mode for ATmega
+## Поддержка Arduino Ethernet библиотеки для ATmega
 
-Souliss doesn't use the standard Arduino Ethernet Library for several reasons, but for compatibility is offered the opportunity to run the methods from the Arduino Ethernet Library also in the Souliss based sketchs. This works only for the Ethernet controller Wiznet W5100/W5200/W5500, but isn't supported for Ethernet or WiFi transceiver based on uIP (Microchip ENC28J60 and MRF24WB0MA) and other IP devices that doesn't use Wiznet devices.
+Souliss не использует стандартную библиотеку Arduino Ethernet по некоторым причинам, но для совместимости оставлена возможность использовать методы из библиотеки Arduino Ethernet в Souliss скетчах. Это работает только с сетевым модулем Ethernet на основе Wiznet W5100/W5200/W5500, но не поддерживается для Ethernet или WiFi на основе uIP (Microchip ENC28J60 и MRF24WB0MA) и других IP устройствах которые не используют Wiznet контроллер.
 
-Start the compatibility mode require to include ```#include "conf/Webhook.h"``` as [configuration](Framework Configuration) parameter, once done is expected that all library based on Arduino Ethernet Library can work directly without or with minor modification. 
+Включение режима совместимости требует включить ```#include "conf/Webhook.h"``` as [configuration](Framework Configuration) parameter, once done is expected that all library based on Arduino Ethernet Library can work directly without or with minor modification. 
 
 The only difference compared with a standard sketch that use Arduino Ethernet library is in the setup of the IP address, this continue to follow what described in the previous paragraphs of this wiki page.
 
