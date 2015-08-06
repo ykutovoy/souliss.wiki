@@ -1,20 +1,20 @@
-# Introduction
+# Введение
 
-In different application you may need simple, tiny and cheap wall pushbutton/switch around your home that is later transferred to a Souliss node and so the whole network.
+В разных приложениях Вам может понадобиться простая, маленькая настенная кнопка/выключатель в Вашем доме, которая позже преобразуется в узел Souliss и так по всей сети.
 
-## Build an RF Switch
+## Построение RF выключателя
 
-Using cheap RF Trasmitter/Receiver modules (cost around 1€ both modules) and any Arduino Compatible microcontroller you can build a little device with some Pushbuttons or Capacitive buttons connected.
+Используя дешевые RF приемо/передатчики и любой Arduino совместимый контроллер, Вы можете построить маленький девайс с несколькими обычными или емкостными кнопками.
 
 ![](https://raw.githubusercontent.com/souliss/wiki-images/master/examples/remote_rcswitch1.jpg)
 
-This little device send’s readings from buttons or sensors via RF Trasmitter to a Standard Souliss Node. In Souliss node we be able to configure any single button readed and assigned to a Slot. 
+Это маленькое устройство отправляет события кнопок или сенсоров по радиоканалу на обычный узел Souliss. В узле Souliss мы можем настроить любую считанную кнопку и назначить ей слот. 
 
-In the below Fritzing scheme is shown a “Souliss RF Switch” (PIN numbers are totally configurable). Use an ATmega8 (0,70€), a cheaper version of ATmega328, it has only 8k for code, but code for sender it’s really simple. 
+На схеме ниже показан “Souliss радио выключатель” (выводы (PIN) и их количество свободно настраиваются). Можно иснользовать ATmega8, более дешевай версия ATmega328, имеет только 8k для кода, но код передатчика очень прост. 
 
 ![](https://raw.githubusercontent.com/souliss/wiki-images/master/examples/remote_rcswitch2.jpg)
 
-The code just need to send a simple code that needs to be decoded on another side
+Программа должна просто отправить код который нужно будет декодировать на стороне приемника
 
 ```C
 // Radio Frequency Pushbutton 
@@ -57,15 +57,15 @@ void rfSend(uint8_t button_to_send) {
 }
 ```
 
-## Read the RF Pushbutton into a Souliss Node
+## Считывание Радио кнопки в узле Souliss
 
-Only one pin of Souliss node it’s needed to connect a RF Receiver module and can receive many RF codes from a Souliss RF Switch (one or more). It’s easy to configure, and only needs a few lines of code that can be added to a standard Souliss sketch.
+Нужен всего один вывод узла Souliss для подключения радио приемного модуля который будет получать радио коды от Souliss радио выключателя (один или более). Все очень легко настраивается, и требует всего несколько строк кода в стандартном Souliss скетче.
 
-Note that once you have get your commands into a Souliss node, you can reach every other node in your network. 
+Помните, что как только вы получили команды в узле Souliss, Вы можете передать их любому узлу Вашей сети. 
 
 ![](https://raw.githubusercontent.com/souliss/wiki-images/master/examples/remote_rcswitch3.jpgg)
 
-The following code decode the RF data from the switches
+Код ниже обрабатывает данные от радио выключателей
 
 ```C
 #include <VirtualWire.h>
