@@ -1,11 +1,11 @@
-# Introduction #
+# Введение #
 
-The interfaces are piece of code that allow external software to gather data from Souliss' nodes, is intended to run over Gateway or Peer nodes.
-An interface that runs over a [Gateway](Gateway) node with Persistance or LastIn mode is able to provide data for the overall network, rather a Peer or a Gateway without Persistance or LastIn can serve only the data that owns.
+Интерфейсы это код, позволяющий внешнему программному обеспечению получить доступ к данным узлов Souliss, способный работать как на шлюзе так и на дочернем узле.
+Интерфейс работающий на [Шлюзе](Gateway) с режимом постоянного хранения или хранения последних данных способен предоставить данные всей сети, в то время как дочерний узел или Шлюз без хранения данных могут предоставить данные доступные только на самом устройстве.
 
-# Setup #
+# Настройка #
 
-In order to activate an interface is enough to include the relevant configuration files before the definition of the [Gateway](Gateway).
+Для активации интерфеса достаточно включить соответствующий конфиграционный файл до определения [Шлюза](Gateway).
 
 | File Name | Architecture | Description |
 | --- | --- | --- |
@@ -14,8 +14,8 @@ In order to activate an interface is enough to include the relevant configuratio
 |conf/ModbusRTU.h | ATmega AVR | Control and read data in Modbus RTU |
 |conf/HTTPinterface.h | ATmega AVR | Control only via HTTP |
 
-Once activated, you need to use the relevant methods into the sketch. See details in the wiki pages dedicated to each interface. Ensure that you are using a microcontroller based on the supported *architecture* otherwise your code will not compile.
+После активации Вам нужно использовать соответствующие методы в скетче. Более подробно смотрите wiki соответствующих интерфейсов. Убедитесь что Вы используете поддерживаемый микроконтроллер, в противном случае Ваш код не скомпилируется.
 
-## Gateway Modes ##
+## Режимы Шлюза ##
 
-In order to serve data from the whole network the [Gateway](Gateway) Persistance or LastIn mode shall be enabled. Refer to the wiki page dedicated to the Interface of interest to identify the supported Gateway modes.
+Для оперирования данными всей сети [Шлюз](Gateway) должен быть в режиме постоянного хранения данных либо хранения последних данных. Просмотрите соответствующие страницы wiki про интересующий интерфейс, для определения поддерживаемых режимов Шлюза.
