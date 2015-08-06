@@ -63,7 +63,7 @@ void rfSend(uint8_t button_to_send) {
 
 Помните, что как только вы получили команды в узле Souliss, Вы можете передать их любому узлу Вашей сети. 
 
-![](https://raw.githubusercontent.com/souliss/wiki-images/master/examples/remote_rcswitch3.jpeg)
+![](https://raw.githubusercontent.com/souliss/wiki-images/master/examples/remote_rcswitch3.jpg)
 
 Код ниже обрабатывает данные от радио выключателей
 
