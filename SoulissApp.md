@@ -1,48 +1,48 @@
-# Souliss Android Application
+# Приложение Souliss для Android
 
-## Installation
+## Установка
 
-Souliss for Android is available on the official Google Play Market, it takes about 4MB of sdcard space. The app is compatible with Android > 2.3 (Gingerbread) and let you send almost all available Souliss commands with ease. The app will download Souliss nodes data and auto-configure its structure.
+Souliss для Android доступно на официальном Google Play Market, занимает примерно 4MB на sd карте. Приложение совместимо с Android > 2.3 (Gingerbread) и позволяет посылать практически все доступные команды Souliss с легкостью. Приложение загрузит данные с узлов Souliss и автоматически выстроит структуру.
 
 ![](https://lh4.googleusercontent.com/-VzfLmoYt8sg/UkyxqtOyxLI/AAAAAAAAAW0/LSLpqSjuD18/w240-h400-no/Screenshot_2013-09-08-13-55-30.png)  | ![](https://lh6.googleusercontent.com/-koFvHqiEDcI/UkyxrDbeJCI/AAAAAAAAAW4/_DNveroZSJs/w240-h400-no/Screenshot_2013-10-03-01-45-12.png)
 
-## Options and Configuration
+## Настройки и конфигурация
 
-The configuration process is straightforward, in a couple of touchs you'll be able to control Souliss nodes with your smartphone or tablet.
+Процесс конфигурации очень прост, за пару касаний пальцами Вы получите возможность управлять сетью узлов Souliss со своего планшета или смартфона.
 
-Once installed, use the options menu to set-up Souliss IP address of your gateway node. The private address is mandatory, since SoulissApp has to know it even when using non-local connection (es. 3G). The app will check for connectivity and then let you populate a local database containing all Souliss [Data Structure](Data Structure) in your network. To do this, just go to DB preferences and tap the relevant function; the local database will be produced and you'll be ready to go.
+Сразу после установки использую меню настройки укажите IP адрес Вашего Soliss шлюза. Частный адрес обязателен, так как SoulissApp должно знать его даже используя не локальное соединение (например 3G). Приложение проверит соединение и позволит создать локальную базу содержащую все структуру Вашей Souliss сети ([Структура Данных](Data Structure)). Что бы выполнить это, Вам нужно открыть настройки базы данных и выполнить соответствующие команды; Создастся локальная база данных и все будет готово к работе.
 
-Optionally, if you're at home, set your home location and activate background service (disabled by default). This will enable positional programs, and trigger commands when you leave/come back.
+Опционально, если Вы дома укажите расположение вашего дома и активируйте сервис (отключенный поумолчанию). Это позволит использовать программы географически зависимые, выполнять команды когда Вы приходите/уходите из дома.
 
-## Scenes
+## Сцены
 
-The app includes Scenes, that you can create and modify. A scene is a set of commands that are issued in sequence. For example, you can define a list of commands to execute when you're going to bed, call the scene "nightime", and execute it with a single tap.
+Приложение включает в себя сцены которые можно создавать и изменять. Сцена это набор команд которые выполняются последовательно. Например, вы можете определить набор команд, выполняемых когда вы ложитесь спать, назвать сцену "Ночной режим" и вызывать сцену одним нажатием.
 
-The commands can either be *massive* or *single*: the first ones are executed on *all* devices of the same kind (i.e. all lights), while single commands only involve a particular device (i.e. the nightroom lights).
+Команды могут быть *массовыми* и *одинарными*: первые выполняются на *всех* устройствах одного типа (например, весь свет), в то время как одиночные затрагивают только *одно* конкретное устройство (например, люстра спальни).
 
-Scenes can be renamed and an icon can be associated to it, in order to help the user identifying and remembering it.
+Сцены можно переименовывать и назначать для них свои иконки, что бы помочь пользователю быстрее их запомниьть.
 
 ![](https://lh3.googleusercontent.com/-WC-DpWkpfII/UkyxrnT2X-I/AAAAAAAAAXE/270jpDDBXGQ/w240-h400-no/Screenshot_2013-10-03-01-45-19.png)
 
-## Programs
+## Программы
 
-Programs are also made of commands, but they're triggered on three different type of events:
-* *Timed programs* get executed at specified time of the day, and may be repeated at regular intervals;
-* *Positional programs* detect your position, and are executed when you leave or when you come back home;
-* *Sensor based programs* are executed when some user defined value is reached. For example, you can decide to turn on air conditioning if temperature gets too high.
+Программы также состоят из команд, но запускаются на основе трех типов событий :
+* *Расписание*, запускаются в определенный период времени и могут повторяться в интервалах времени;
+* *Геозависимые программы* определяют Ваше местоположение, и запускаются когда Вы входите или выходите из определенного местоположения;
+* *Основанные на сенсорах программы* когда достигается определенное пользователем значение. Например, Вы можете решить включать кондиционер если температура становится высокой.
 
-Programs should work even when Souliss is running in the background, if so a notification will inform the user when some command get executed.
+Программы должны работать даже если Souliss работает в фоне, в этом случае приложение уведомит пользователя что выполняются команды.
 
-## Manual Mode
+## Ручной режим
 
-Manual mode let you manipulate Souliss devices directly, informing on current devices' state. Your list of Souliss nodes is shown; you can tap on one of them to display node details and get control.
+Ручной режим позволяет управлять непосредственно устройствами Souliss, информируя о текущем состоянии устройствы. Вам показывается список всех устройств Souliss; можно нажать на любое из списка чтобы отобразить его детали и получить доступ к управлению.
 
-For each device are shown its controls and/or a further detail screen, for example a graph (for sensors) or fine control for particular devices (RGB lights, air conditioners). From the node detail screen it is possible to rename node and to choose node's icon, as well as devices' names and icons.
+Для каждого устройства отображается органы управления и экран дополнительных свединий, например график (для сенсоров) или тонкое управление конкредным устройством (RGB свет, кондиционер). На странице информации об устройству возможно переименовать узел и выбрать иконку для узла или устройства.
 
-## Features
+## Возможности
 
-* Souliss Android interface
-* Automatically detects Souliss nodes and devices
-* Define Scenarios and Programs (timed, geo-referenced, Sensor-based)
-* Background Service to Set&Forget
-* Customize objects renaming nodes, devices and icons
+* Souliss Android интерфейс
+* Автоматическое определение Souliss узлов и устройств
+* Определять сценарии и программы (по расписанию, по геометкам, основанные на сенсорах)
+* Работающий в фоновом режиме сервис (настроил и забыл)
+* Кастомизация объектов переименование узлов и устройств и выбор иконок
