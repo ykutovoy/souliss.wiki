@@ -1,8 +1,8 @@
-# inSketch Configuration Mode #
+# Режим конфигурации inSketch #
 
-The **inSketch** mode allow to define some configuration parameters directly into the sketch, overwriting the ones defined in the relevant configuration files, this method is used to define the [configuration](Framework Configuration) files. Generally the options that change node by node are available as inSketch, this gives the freedom to have the configuration settings directly into the sketch without have to change files at every node compiled.
+Режим **inSketch** позволяет определить некоторые настраиваемые параметры напрямую в скетче, переопределяя те что описаны в конфигурационных файлах, этот метод используется для определения [конфигурационных](Framework Configuration) файлов. Опция допускающая изменение узла за узлом доступна в inSketch, метод дает свободу определять настройки в скетче не меняя файлы конфигурации при каждой компиляции узлов.
 
-Parameters that has yet an *inSketch* option are defined as ```#ifndef parametername_INSKETCH``` as example from [ethCfg.h](https://github.com/souliss/souliss/blob/friariello/conf/eth/ethUsrCfg.h)
+Параметры доступные в *inSketch* задаются следующим образом ```#ifndef parametername_INSKETCH``` как пример [ethCfg.h](https://github.com/souliss/souliss/blob/friariello/conf/eth/ethUsrCfg.h)
 
 ```C
 #ifndef MAC_INSKETCH
@@ -12,9 +12,9 @@ uint8_t MAC_ADDRESS[] = {0x1A, 0xA6, 0x49, 0x6B, 0x00, 0x01};
 #endif	
 ```
 
-So, including ```#define MAC_INSKETCH ``` at top of your sketch will prevent the compiler to include whatever has been defined in [ethCfg.h](https://github.com/souliss/souliss/blob/friariello/conf/eth/ethUsrCfg.h) and the definition in your sketch will be used instead.
+Таким образом включая ```#define MAC_INSKETCH ``` в начале Вашего скетча запретит компилятору добавлять что либо определенное в [ethCfg.h](https://github.com/souliss/souliss/blob/friariello/conf/eth/ethUsrCfg.h) а вместо этого будет использовано Ваше определение.
 
-Your sketch will looks like
+Ваш скетч будет выглядеть следующим образом
 ```C
 #define MAC_INSKETCH
 uint8_t MAC_ADDRESS[] = {0x1A, 0xA6, 0x49, 0x6B, 0x00, 0xAA};
@@ -22,9 +22,9 @@ uint8_t MAC_ADDRESS[] = {0x1A, 0xA6, 0x49, 0x6B, 0x00, 0xAA};
 #define MAC_DEBUG        0
 ```
 
-## Add more parameters to inSketch ##
+## Добавление параметров в inSketch ##
 
-If you would add more parameters to inSketch you need to identify that one into the relevant configuration file and use the statement to remove it at compilation time
+Если вы добавляете больше параметров в inSketch Вам нужно внести изменения в соответствующие конфигурационные файлы  и использовать конструкцию ниже для исключения их во время компиляции
 
 ```C
 #ifndef(parametername_INSKETCH)
@@ -32,7 +32,7 @@ If you would add more parameters to inSketch you need to identify that one into 
 #endif
 ```
 
-As example, if you would move to inSketch the VNET_DEBUG parameter from vNetCfg.h is just required to change is as:
+Например, если Вы переместите параметр VNET_DEBUG в inSketch из файла vNetCfg.h, нужны следующие изменения:
 
 ```C
 #ifndef VNET_DEBUG_INSKETCH
@@ -40,15 +40,15 @@ As example, if you would move to inSketch the VNET_DEBUG parameter from vNetCfg.
 #endif
 ```
 
-So, including in the sketch
+И соответственно в скетче
 ```C
 #define  VNET_DEBUG_INSKETCH
 ```
 
-the *#define* from [vNetCfg.h](https://github.com/souliss/souliss/blob/friariello/conf/frame/vNetCfg.h) is automatically excluded and in the sketch you can define
+*#define* из файла [vNetCfg.h](https://github.com/souliss/souliss/blob/friariello/conf/frame/vNetCfg.h) автоматически исключится и Вы можете задать параметр
 
 ```C
 #  define VNET_DEBUG  1
 ```
 
-to enable the debug.
+для включения дебага.
